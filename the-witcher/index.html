@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa dos livros de The Witcher</title>
+<meta name="claude:search" content="Mapa interativo do Continente da saga The Witcher, só com o que está nos livros. A pessoa escolhe um livro, vê cidades, reinos, rios e personagens e refaz o caminho de Geralt, Ciri, Yennefer e Jaskier parada por parada. Desenho de atlas antigo, com montanhas, florestas e fronteiras coloridas. Livros não lidos podem ser escondidos para evitar spoilers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+<header>
+  <a class="estante" href="../index.html">← Estante</a>
+  <h1>O Continente, livro a livro</h1>
+  <nav id="abas" aria-label="Livros"></nav>
+  <div id="procura">
+    <input id="busca" type="search" placeholder="Buscar no mapa" autocomplete="off" aria-label="Buscar no mapa">
+    <div id="achados" hidden></div>
+  </div>
+</header>
+<main>
+  <section id="palco" aria-label="Mapa do Continente">
+    <svg id="mapa" role="application" aria-label="Mapa interativo. Arraste para mover, use a roda ou os botões para aproximar." tabindex="0"></svg>
+    <div id="zoom"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="tudo" aria-label="Ver o Norte inteiro" title="Ver o Norte inteiro">⤢</button></div>
+    <fieldset id="camadas"><legend>Mostrar</legend>
+      <label><input type="checkbox" id="c-reinos" checked>Reinos</label>
+      <label><input type="checkbox" id="c-rios" checked>Rios</label>
+      <label><input type="checkbox" id="c-relevo" checked>Relevo</label>
+    </fieldset>
+  </section>
+  <aside id="painel" aria-live="polite"></aside>
+</main>
+<script src="dados/terreno.js"></script>
+<script src="dados/lugares.js"></script>
+<script src="dados/personagens.js"></script>
+<script src="dados/livro-1.js"></script>
+<script src="dados/livro-2.js"></script>
+<script src="dados/livro-3.js"></script>
+<script src="dados/livro-4.js"></script>
+<script src="dados/livro-5.js"></script>
+<script src="dados/livro-6.js"></script>
+<script src="dados/livro-7.js"></script>
+<script src="dados/livro-8.js"></script>
+<script src="dados/livro-9.js"></script>
+<script src="dados/proximos.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>
