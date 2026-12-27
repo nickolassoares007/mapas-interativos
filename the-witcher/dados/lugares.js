@@ -20,7 +20,7 @@ window.LUGARES = [
   {id:'rinde', nome:'Rinde', x:960, y:968, reino:'redania', tipo:'cidade', nivel:1, rios:['pontar'], posicao:'firme', texto:'Porto redaniano no Pontar, ao norte de Wyzim. A prefeitura nunca se deu bem com feiticeiros.'},
   {id:'blaviken', nome:'Blaviken', x:796, y:538, reino:'redania', tipo:'cidade', nivel:1, rios:['buina'], posicao:'firme', texto:'Cidade litorânea do principado de Arcsea, perto da foz do Buina.'},
   {id:'murivel', nome:'Murivel', x:1106, y:750, reino:'redania', tipo:'cidade', nivel:2, rios:[], posicao:'aprox', texto:'Cidade redaniana no caminho para Kaedwen.'},
-  {id:'mansao', nome:'Mansão de Nivellen', x:1050, y:880, reino:'redania', tipo:'local', nivel:3, rios:[], posicao:'aprox', texto:'Casarão perdido na floresta, longe de qualquer estrada. O livro não diz o reino; o ponto aqui é só uma sugestão.'},
+  {id:'mansao', nome:'Mansão de Nivellen', x:1050, y:880, reino:'redania', tipo:'local', nivel:3, rios:[], posicao:'aprox', segredo:true, texto:'Casarão perdido na floresta, longe de qualquer estrada. O livro não diz o reino; o ponto aqui é só uma sugestão.'},
   // Kaedwen
   {id:'ardcarraigh', nome:'Ard Carraigh', x:1366, y:606, reino:'kaedwen', tipo:'capital', nivel:1, rios:['lixela'], posicao:'firme', texto:'Capital de Kaedwen, às margens do Lixela, cercada pelas florestas do reino.'},
   {id:'banard', nome:'Ban Ard', x:1322, y:760, reino:'kaedwen', tipo:'cidade', nivel:1, rios:['lixela'], posicao:'firme', texto:'Antiga capital de Kaedwen. Tem a escola de magia para rapazes, equivalente a Aretusa.'},
@@ -50,17 +50,17 @@ window.LUGARES = [
   {id:'dillingen', nome:'Dillingen', x:730, y:1590, reino:'brugge', tipo:'cidade', nivel:3, rios:[], posicao:'aprox', texto:'Cidade do sul de Brugge, perto do Jaruga.'},
   // Sul do Mahakam e Jaruga
   {id:'monte', nome:'Colina de Sodden', x:886, y:1580, reino:'sodden', tipo:'local', nivel:1, rios:['jaruga','ina'], posicao:'firme', outros:'Monte de Sodden', texto:'Colina junto ao Jaruga, em Sodden, com um obelisco no alto.'},
-  {id:'ponte', nome:'Ponte de Yurga', x:1006, y:1478, reino:'sodden', tipo:'local', nivel:3, rios:[], posicao:'aprox', texto:'Ponte podre sobre um barranco, fora da estrada principal. O livro não dá o ponto exato.'},
+  {id:'ponte', nome:'Ponte de Yurga', x:1006, y:1478, reino:'sodden', tipo:'local', nivel:3, rios:[], posicao:'aprox', segredo:true, texto:'Ponte podre sobre um barranco, fora da estrada principal. O livro não dá o ponto exato.'},
   {id:'lyria', nome:'Lyria', x:1560, y:1326, reino:'lyria', tipo:'capital', nivel:1, rios:[], posicao:'aprox', texto:'Uma das duas capitais da rainha Meve.'},
   {id:'rivia', nome:'Rívia', x:1430, y:1440, reino:'lyria', tipo:'cidade', nivel:1, rios:[], posicao:'aprox', texto:'Cidade que dá a Geralt o sobrenome que ele usa.'},
   {id:'cintra', nome:'Cintra', x:424, y:1752, reino:'cintra', tipo:'capital', nivel:1, rios:['jaruga'], posicao:'firme', texto:'Capital da rainha Calanthe, na costa ao sul da foz do Jaruga. É a terra de Ciri.'},
   {id:'attre', nome:'Attre', x:408, y:1904, reino:'cintra', tipo:'cidade', nivel:3, rios:[], posicao:'aprox', texto:'Cidade ao sul de Cintra.'},
-  {id:'casayurga', nome:'Casa de Yurga', x:846, y:1758, reino:'trasrios', tipo:'aldeia', nivel:1, rios:[], posicao:'aprox', texto:'Propriedade do mercador Yurga em Trásrios, a terra do outro lado do Jaruga.'},
+  {id:'casayurga', nome:'Casa de Yurga', x:846, y:1758, reino:'trasrios', tipo:'aldeia', nivel:1, rios:[], posicao:'aprox', segredo:true, texto:'Propriedade do mercador Yurga em Trásrios, a terra do outro lado do Jaruga.'},
   {id:'skellige', nome:'Skellige', x:122, y:1636, reino:'skellige', tipo:'local', nivel:1, rios:[], posicao:'aprox', texto:'Arquipélago de marinheiros e saqueadores, a oeste de Cintra e Verden. É a terra de Eist e do druida que serve a Cintra.'},
   // Sul
   {id:'nilfgaard', nome:'Nilfgaard', x:690, y:2738, reino:'nilfgaard', tipo:'capital', nivel:1, rios:['alba'], posicao:'firme', texto:'Capital do império, às margens do Alba. É muito mais distante do que o mapa mostra: o sul foi encurtado para caber.'},
-  {id:'frigideira', nome:'A Frigideira', x:1826, y:1980, reino:'korath', tipo:'local', nivel:1, rios:[], posicao:'aprox', outros:'Korath', texto:'O trecho mais árido do deserto de Korath: pedra, sal e nenhuma sombra.'},
-  {id:'estalagemgeso', nome:'Estalagem em Geso', x:1330, y:2340, reino:'geso', tipo:'aldeia', nivel:1, rios:[], posicao:'aprox', texto:'Aldeia de fronteira na província nilfgaardiana de Geso, perto do deserto.'},
+  {id:'frigideira', nome:'A Frigideira', x:1826, y:1980, reino:'korath', tipo:'local', nivel:1, rios:[], posicao:'aprox', segredo:true, outros:'Korath', texto:'O trecho mais árido do deserto de Korath: pedra, sal e nenhuma sombra.'},
+  {id:'estalagemgeso', nome:'Estalagem em Geso', x:1330, y:2340, reino:'geso', tipo:'aldeia', nivel:1, rios:[], posicao:'aprox', segredo:true, texto:'Aldeia de fronteira na província nilfgaardiana de Geso, perto do deserto.'},
   // ---- Daqui para baixo, segredo:true = o lugar só aparece depois que um livro que passa por ele for marcado como lido
   {id:'fencarn', nome:'Fen Carn', x:800, y:1556, reino:'brugge', tipo:'local', nivel:1, rios:[], posicao:'aprox', segredo:true, texto:'Cemitério élfico antiquíssimo, de túmulos cobertos de musgo, no meio da mata entre Brugge e Sodden.'},
   {id:'acampina', nome:'Acampamento no Ina', x:1010, y:1566, reino:'sodden', tipo:'local', nivel:1, rios:['ina'], posicao:'aprox', segredo:true, texto:'Acampamentos de refugiados e de soldados nas margens do Ina e do Chotla.'},

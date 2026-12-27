@@ -6,7 +6,7 @@ const semMov = matchMedia('(prefers-reduced-motion:reduce)');
 const TIPO = {capital: 'Capital', cidade: 'Cidade', fortaleza: 'Fortaleza', aldeia: 'Povoado', local: 'Lugar'};
 
 // ---------- estado
-const INICIO = [1, 2, 3, 4]; // livros que já vêm marcados como lidos na primeira visita
+const INICIO = []; // ninguém começa com livro marcado: cada visitante marca os que já leu
 let lidos = new Set(INICIO);
 try { const g = JSON.parse(localStorage.getItem('witcher-lidos')); if (Array.isArray(g)) lidos = new Set(g.filter(n => LIV.some(b => b.n === n))); } catch {}
 let vista = {t: 'inicio'}, pilha = [], livro = null, apagadas = new Set();
@@ -87,9 +87,9 @@ const cena = (e, comLugar) => `<div class="cena"><h4>${e.titulo}</h4><small>${e.
 const cabeca = () => vista.t === 'inicio' ? '' : `<div class="volta">${pilha.length ? '<button data-a="volta">← Voltar</button>' : ''}<button data-a="inicio">Início</button></div>`;
 
 const TELAS = {
-  inicio: () => `<h2>Por onde a história passou</h2><p>Escolha um livro para ver os lugares, as pessoas e as rotas. Ou clique direto em uma cidade, um reino ou um rio.</p>
+  inicio: () => `<h2>Por onde a história passou</h2><p>${lidos.size ? 'Escolha um livro para ver os lugares, as pessoas e as rotas. Ou clique direto em uma cidade, um reino ou um rio.' : 'Marque abaixo os livros que você já leu para abrir as cenas, as pessoas e as rotas deles. Cidades, reinos e rios já estão no mapa.'}</p>
     <h3>Livros</h3>${LIV.map(b => `<div class="livro"><button data-a="livro" data-id="${b.n}"${lidos.has(b.n) ? '' : ' disabled'}>${b.n}. ${b.titulo}<small>${lidos.has(b.n) ? `${b.tipo} · ${b.eventos.length} cenas no mapa` : 'Bloqueado para evitar spoiler'}</small></button><label><input type="checkbox" id="li-${b.n}" data-li="${b.n}"${lidos.has(b.n) ? ' checked' : ''}>Já li</label></div>`).join('')}
-    <p class="nota" style="margin-top:10px">Marque um livro quando terminar de ler. Enquanto ele estiver desmarcado, as cenas, as rotas, as pessoas e os lugares novos dele não aparecem em nenhuma parte do mapa.${window.PROXIMOS.length ? ' Ainda por vir: ' + window.PROXIMOS.map(b => b.titulo).join(', ') + '.' : ''}</p>
+    <p class="nota" style="margin-top:10px">Suas marcações ficam salvas só neste navegador. Enquanto um livro estiver desmarcado, as cenas, as rotas, as pessoas e os lugares próprios dele não aparecem em nenhuma parte do mapa.${window.PROXIMOS.length ? ' Ainda por vir: ' + window.PROXIMOS.map(b => b.titulo).join(', ') + '.' : ''}</p>
     <h3>Os quatro grandes reinos</h3><div class="fichas">${Object.keys(REI).filter(r => REI[r].grande).map(fReino).join('')}</div>
     <h3>Reinos menores e vizinhos</h3><div class="fichas">${reinosAbertos().filter(r => !REI[r].grande).map(fReino).join('')}</div>
     <h3>Rios</h3><div class="fichas">${Object.keys(RIO).map(fRio).join('')}</div>
